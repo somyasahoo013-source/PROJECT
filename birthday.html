@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Subhankar!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f1020;
+      --bg2: #1a1b3a;
+      --primary: #ffd166;
+      --accent: #73e0a9;
+      --pink: #ff6f91;
+      --cyan: #4cc9f0;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--white);
+      background: radial-gradient(1200px 500px at 50% -200px, var(--bg2), var(--bg1));
+      overflow-x: hidden;
+    }
+
+    /* Background floating blobs */
+    .blob {
+      position: fixed; filter: blur(60px); opacity: 0.3; z-index: 0;
+      animation: drift 30s ease-in-out infinite;
+    }
+    .blob.b1 { width: 400px; height: 400px; background: #6337fb; top: 10%; left: -80px; animation-delay: 0s; }
+    .blob.b2 { width: 420px; height: 420px; background: #ff3d67; top: 65%; right: -120px; animation-delay: 3s; }
+    .blob.b3 { width: 380px; height: 380px; background: #20e3b2; bottom: -80px; left: 40%; animation-delay: 6s; }
+    @keyframes drift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(20px, -20px) scale(1.07); }
+    }
+
+    /* Container */
+    .container {
+      position: relative; z-index: 2; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px 20px;
+    }
+
+    /* Card */
+    .card {
+      width: min(900px, 92vw);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      position: relative; padding: 48px 32px 24px 32px; text-align: center;
+    }
+    .headline {
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: pop-in 1000ms ease forwards;
+      opacity: 0; transform: translateY(10px) scale(0.98);
+    }
+    @keyframes pop-in {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .subheadline {
+      margin-top: 12px;
+      font-size: clamp(16px, 3.5vw, 22px);
+      color: rgba(255,255,255,0.85);
+      animation: fade-up 1200ms ease 300ms forwards;
+      opacity: 0; transform: translateY(8px);
+    }
+    @keyframes fade-up {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Balloons */
+    .balloons {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .balloon {
+      position: absolute; width: 28px; height: 36px; border-radius: 50% 50% 55% 55%;
+      background: var(--pink); box-shadow: inset -6px -10px 30px rgba(0,0,0,0.25);
+      animation: float 9s ease-in-out infinite;
+    }
+    .balloon:after {
+      content: ""; position: absolute; bottom: -18px; left: 50%; width: 2px; height: 22px;
+      background: rgba(255,255,255,0.6); transform: translateX(-50%);
+    }
+    .balloon.b1 { left: 8%; animation-delay: 0s; background: var(--pink); }
+    .balloon.b2 { left: 20%; animation-delay: 1s; background: var(--accent); }
+    .balloon.b3 { left: 35%; animation-delay: 2s; background: var(--cyan); }
+    .balloon.b4 { left: 55%; animation-delay: 3s; background: var(--primary); }
+    .balloon.b5 { left: 72%; animation-delay: 4s; background: #9b5de5; }
+    .balloon.b6 { left: 88%; animation-delay: 5s; background: #00f5d4; }
+
+    @keyframes float {
+      0%   { top: 80%; transform: translateX(0) scale(1); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { transform: translateX(14px) scale(1.02); }
+      100% { top: -14%; transform: translateX(-8px) scale(1.03); opacity: 0.6; }
+    }
+
+    /* Message section */
+    .content {
+      padding: 24px 32px 40px 32px; display: grid; gap: 18px;
+    }
+
+    .typewriter {
+      font-size: clamp(16px, 3.4vw, 22px);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.92);
+      min-height: 2.6em;
+      border-left: 3px solid rgba(255,255,255,0.2);
+      padding-left: 14px;
+    }
+    .emphasis {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 6px;
+    }
+    .btn {
+      appearance: none; border: 0; outline: none;
+      padding: 12px 18px; border-radius: 12px; font-weight: 600; cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #ff9f1c, #ffd166);
+      color: #272727; box-shadow: 0 12px 32px rgba(255, 209, 102, 0.35);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px dashed rgba(255,255,255,0.18);
+      padding: 18px 24px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.75);
+    }
+
+    /* Confetti */
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+    .confetti piece {
+      position: absolute; width: 10px; height: 18px; border-radius: 2px;
+      transform: translateY(-100%); opacity: 0.9;
+      animation: drop 3200ms ease-in forwards;
+    }
+    @keyframes drop {
+      0% { transform: translateY(-100%) rotate(0deg); }
+      90% { transform: translateY(100vh) rotate(380deg); }
+      100% { transform: translateY(102vh) rotate(400deg); opacity: 0; }
+    }
+
+    /* Cake illustration */
+    .cake {
+      margin: 6px auto 12px auto; width: 180px; height: 160px; position: relative;
+      animation: cake-pop 900ms ease 500ms forwards; opacity: 0; transform: translateY(8px) scale(0.98);
+    }
+    @keyframes cake-pop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cake .plate { position: absolute; bottom: 0; left: 50%; width: 160px; height: 16px; background: #eaeaea; border-radius: 12px; transform: translateX(-50%); }
+    .cake .layer { position: absolute; left: 50%; transform: translateX(-50%); width: 150px; border-radius: 12px; }
+    .cake .layer.bottom { height: 70px; bottom: 18px; background: #ffb997; }
+    .cake .layer.top { height: 48px; bottom: 70px; background: #ffd6a5; }
+    .cake .frost { position: absolute; left: 50%; transform: translateX(-50%); width: 150px; height: 12px; bottom: 60px; background: #fff; border-radius: 12px; }
+    .candle { position: absolute; left: 50%; bottom: 110px; width: 10px; height: 26px; transform: translateX(-50%); background: #6c5ce7; border-radius: 4px; }
+    .flame { position: absolute; left: 50%; bottom: 134px; width: 12px; height: 18px; transform: translateX(-50%); background: radial-gradient(circle at 50% 40%, #ffd166 0%, #ff6f91 60%, transparent 70%); border-radius: 50% 50% 50% 60%/60% 60% 40% 40%; animation: flicker 800ms infinite; }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 6px #ffd166); }
+      50% { transform: translateX(-52%) scale(1.06); filter: drop-shadow(0 0 10px #ffd166); }
+      100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 6px #ffd166); }
+    }
+
+    /* Responsiveness */
+    @media (max-width: 520px) {
+      .typewriter { font-size: 16px; }
+      .cake { width: 150px; height: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- Confetti -->
+  <div class="confetti" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="balloons">
+          <div class="balloon b1"></div>
+          <div class="balloon b2"></div>
+          <div class="balloon b3"></div>
+          <div class="balloon b4"></div>
+          <div class="balloon b5"></div>
+          <div class="balloon b6"></div>
+        </div>
+
+        <h1 class="headline">Happy Birthday, Subhankar 🎉</h1>
+        <p class="subheadline">Wishing you joy, growth, and endless adventures this year.</p>
+
+        <div class="cake" aria-hidden="true">
+          <div class="plate"></div>
+          <div class="layer bottom"></div>
+          <div class="layer top"></div>
+          <div class="frost"></div>
+          <div class="candle"></div>
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <p id="tw" class="typewriter" aria-live="polite"></p>
+
+        <div class="actions">
+          <button class="btn primary" id="celebrateBtn">Celebrate!</button>
+          <button class="btn secondary" id="replayBtn">Replay message</button>
+          <button class="btn secondary" id="toggleMusicBtn">Toggle music</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        Made with love for Subhankar • Click “Celebrate!” for confetti
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional music -->
+  <audio id="music" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2021/11/17/audio_c3d1f1e5e1.mp3?filename=happy-birthday-113631.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Typewriter message
+    const messageLines = [
+      "Dear Subhankar,",
+      "Another lap around the sun—and you’re shining brighter than ever.",
+      "May your ideas be bold, your heart be light, and your days full of wonder.",
+      "Here’s to laughter, good people, and the courage to chase what matters.",
+      "Keep going. The world needs your spark. ✨",
+      "Happy Birthday!"
+    ];
+
+    const twEl = document.getElementById("tw");
+    async function typeMessage(lines, speed = 24) {
+      twEl.textContent = "";
+      for (let i = 0; i < lines.length; i++) {
+        await typeLine(lines[i], speed);
+        if (i < lines.length - 1) {
+          twEl.innerHTML += "<br/>";
+        }
+      }
+    }
+    function typeLine(line, speed) {
+      return new Promise(resolve => {
+        let i = 0;
+        const interval = setInterval(() => {
+          twEl.textContent += line.charAt(i);
+          i++;
+          if (i >= line.length) {
+            clearInterval(interval);
+            resolve();
+          }
+        }, 1000 / speed);
+      });
+    }
+
+    // Confetti generator
+    const confettiRoot = document.querySelector(".confetti");
+    function random(min, max) { return Math.random() * (max - min) + min; }
+    function createPiece() {
+      const piece = document.createElement("piece");
+      const colors = ["#ffd166", "#73e0a9", "#ff6f91", "#4cc9f0", "#9b5de5", "#00f5d4", "#ffffff"];
+      piece.style.left = random(0, 100) + "vw";
+      piece.style.top = "-5vh";
+      piece.style.background = colors[Math.floor(random(0, colors.length))];
+      piece.style.transform = `rotate(${random(0, 360)}deg)`;
+      piece.style.opacity = random(0.7, 1);
+      piece.style.animationDuration = random(2.8, 3.6) + "s";
+      piece.style.width = random(8, 14) + "px";
+      piece.style.height = random(14, 22) + "px";
+      confettiRoot.appendChild(piece);
+      setTimeout(() => piece.remove(), 3800);
+    }
+    function burstConfetti(count = 180) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createPiece, i * 8);
+      }
+    }
+
+    // Buttons
+    const celebrateBtn = document.getElementById("celebrateBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const toggleMusicBtn = document.getElementById("toggleMusicBtn");
+    const music = document.getElementById("music");
+
+    celebrateBtn.addEventListener("click", () => {
+      burstConfetti();
+      pulse(celebrateBtn);
+      // Attempt autoplay (may require user gesture)
+      music.volume = 0.6;
+      music.currentTime = 0;
+      music.play().catch(() => {});
+    });
+
+    replayBtn.addEventListener("click", () => {
+      pulse(replayBtn);
+      typeMessage(messageLines, 26);
+    });
+
+    toggleMusicBtn.addEventListener("click", () => {
+      pulse(toggleMusicBtn);
+      if (music.paused) {
+        music.play().catch(() => {});
+      } else {
+        music.pause();
+      }
+    });
+
+    function pulse(el) {
+      el.style.transform = "translateY(-2px) scale(1.03)";
+      setTimeout(() => { el.style.transform = ""; }, 160);
+    }
+
+    // On load
+    window.addEventListener("DOMContentLoaded", () => {
+      typeMessage(messageLines, 24);
+      setTimeout(() => burstConfetti(80), 800); // gentle intro
+    });
+  </script>
+</body>
+</html>

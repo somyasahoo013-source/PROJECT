@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .setup-screen, .game-screen, .result-screen {
+            display: none;
+        }
+
+        .setup-screen.active, .game-screen.active, .result-screen.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .round-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .round-info h2 {
+            color: #667eea;
+            font-size: 1.8em;
+        }
+
+        .scores {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            flex: 1;
+        }
+
+        .score-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .score-box .score {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .player-turn {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .player-turn h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 3em;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .choice-btn:hover {
+            background: #667eea;
+            transform: scale(1.1);
+        }
+
+        .round-result {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid #ffc107;
+        }
+
+        .round-result h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .round-result p {
+            color: #856404;
+            font-size: 1.1em;
+        }
+
+        .final-result {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .final-result h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .final-scores {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .winner-announcement {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .waiting {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Rock Paper Scissors</h1>
+
+        <!-- Setup Screen -->
+        <div class="setup-screen active">
+            <div class="input-group">
+                <label for="rounds">Number of Rounds:</label>
+                <input type="number" id="rounds" min="1" max="20" value="5">
+            </div>
+            <button class="btn" onclick="startGame()">Start Game</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen">
+            <div class="round-info">
+                <h2>Round <span id="currentRound">1</span> of <span id="totalRounds">5</span></h2>
+            </div>
+
+            <div class="scores">
+                <div class="score-box">
+                    <h3>Player 1</h3>
+                    <div class="score" id="p1Score">0</div>
+                </div>
+                <div class="score-box">
+                    <h3>Player 2</h3>
+                    <div class="score" id="p2Score">0</div>
+                </div>
+            </div>
+
+            <div id="roundResult" class="round-result" style="display:none;">
+                <h3>Round Result</h3>
+                <p id="resultText"></p>
+            </div>
+
+            <div class="player-turn" id="player1Turn">
+                <h3>Player 1 - Make Your Choice</h3>
+                <div class="choices">
+                    <button class="choice-btn" onclick="makeChoice('s', 1)">🪨</button>
+                    <button class="choice-btn" onclick="makeChoice('p', 1)">📄</button>
+                    <button class="choice-btn" onclick="makeChoice('k', 1)">✂️</button>
+                </div>
+                <p style="text-align:center; margin-top:15px; color:#666;">
+                    Stone 🪨 | Paper 📄 | Scissors ✂️
+                </p>
+            </div>
+
+            <div class="player-turn" id="player2Turn" style="display:none;">
+                <h3>Player 2 - Make Your Choice</h3>
+                <div class="choices">
+                    <button class="choice-btn" onclick="makeChoice('s', 2)">🪨</button>
+                    <button class="choice-btn" onclick="makeChoice('p', 2)">📄</button>
+                    <button class="choice-btn" onclick="makeChoice('k', 2)">✂️</button>
+                </div>
+                <p style="text-align:center; margin-top:15px; color:#666;">
+                    Stone 🪨 | Paper 📄 | Scissors ✂️
+                </p>
+            </div>
+
+            <div class="waiting" id="waitingMsg" style="display:none;">
+                Waiting for Player 2...
+            </div>
+
+            <button class="btn" id="nextRoundBtn" onclick="nextRound()" style="display:none; margin-top:20px;">
+                Next Round
+            </button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen">
+            <div class="final-result">
+                <h2>🎉 Game Over!</h2>
+                
+                <div class="final-scores">
+                    <div class="score-box">
+                        <h3>Player 1</h3>
+                        <div class="score" id="finalP1Score">0</div>
+                    </div>
+                    <div class="score-box">
+                        <h3>Player 2</h3>
+                        <div class="score" id="finalP2Score">0</div>
+                    </div>
+                </div>
+
+                <div class="winner-announcement" id="winnerText"></div>
+
+                <button class="btn" onclick="resetGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let target = 5;
+        let currentRound = 1;
+        let p1Score = 0;
+        let p2Score = 0;
+        let player1Choice = null;
+        let player2Choice = null;
+
+        function startGame() {
+            const roundsInput = document.getElementById('rounds');
+            target = parseInt(roundsInput.value);
+            
+            if (target < 1 || target > 20) {
+                alert('Please enter a number between 1 and 20');
+                return;
+            }
+
+            currentRound = 1;
+            p1Score = 0;
+            p2Score = 0;
+            player1Choice = null;
+            player2Choice = null;
+
+            document.querySelector('.setup-screen').classList.remove('active');
+            document.querySelector('.game-screen').classList.add('active');
+            
+            document.getElementById('totalRounds').textContent = target;
+            document.getElementById('currentRound').textContent = currentRound;
+            updateScores();
+        }
+
+        function makeChoice(choice, player) {
+            if (player === 1) {
+                player1Choice = choice;
+                document.getElementById('player1Turn').style.display = 'none';
+                document.getElementById('waitingMsg').style.display = 'block';
+                document.getElementById('player2Turn').style.display = 'block';
+            } else {
+                player2Choice = choice;
+                document.getElementById('player2Turn').style.display = 'none';
+                document.getElementById('waitingMsg').style.display = 'none';
+                evaluateRound();
+            }
+        }
+
+        function evaluateRound() {
+            let resultText = '';
+            const choiceNames = {
+                's': 'Stone 🪨',
+                'p': 'Paper 📄',
+                'k': 'Scissors ✂️'
+            };
+
+            if (player1Choice === player2Choice) {
+                resultText = `Both chose ${choiceNames[player1Choice]}. It's a draw!`;
+            } else if (
+                (player1Choice === 's' && player2Choice === 'k') ||
+                (player1Choice === 'p' && player2Choice === 's') ||
+                (player1Choice === 'k' && player2Choice === 'p')
+            ) {
+                p1Score++;
+                resultText = `Player 1 (${choiceNames[player1Choice]}) wins against Player 2 (${choiceNames[player2Choice]})!`;
+            } else {
+                p2Score++;
+                resultText = `Player 2 (${choiceNames[player2Choice]}) wins against Player 1 (${choiceNames[player1Choice]})!`;
+            }
+
+            document.getElementById('resultText').textContent = resultText;
+            document.getElementById('roundResult').style.display = 'block';
+            updateScores();
+
+            if (currentRound < target) {
+                document.getElementById('nextRoundBtn').style.display = 'block';
+            } else {
+                setTimeout(showFinalResult, 2000);
+            }
+        }
+
+        function updateScores() {
+            document.getElementById('p1Score').textContent = p1Score;
+            document.getElementById('p2Score').textContent = p2Score;
+        }
+
+        function nextRound() {
+            currentRound++;
+            player1Choice = null;
+            player2Choice = null;
+
+            document.getElementById('currentRound').textContent = currentRound;
+            document.getElementById('roundResult').style.display = 'none';
+            document.getElementById('nextRoundBtn').style.display = 'none';
+            document.getElementById('player1Turn').style.display = 'block';
+            document.getElementById('player2Turn').style.display = 'none';
+            document.getElementById('waitingMsg').style.display = 'none';
+        }
+
+        function showFinalResult() {
+            document.querySelector('.game-screen').classList.remove('active');
+            document.querySelector('.result-screen').classList.add('active');
+
+            document.getElementById('finalP1Score').textContent = p1Score;
+            document.getElementById('finalP2Score').textContent = p2Score;
+
+            let winnerText = '';
+            if (p1Score > p2Score) {
+                winnerText = '🏆 Player 1 Wins the Game!';
+            } else if (p2Score > p1Score) {
+                winnerText = '🏆 Player 2 Wins the Game!';
+            } else {
+                winnerText = '🤝 It\'s a Draw!';
+            }
+
+            document.getElementById('winnerText').textContent = winnerText;
+        }
+
+        function resetGame() {
+            document.querySelector('.result-screen').classList.remove('active');
+            document.querySelector('.setup-screen').classList.add('active');
+            
+            currentRound = 1;
+            p1Score = 0;
+            p2Score = 0;
+            player1Choice = null;
+            player2Choice = null;
+            
+            document.getElementById('rounds').value = 5;
+        }
+    </script>
+</body>
+</html>

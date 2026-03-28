@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bill Splitter 💸</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: white;
+}
+
+.container {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.tips {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tip-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #2c2c3a;
+  color: white;
+  transition: 0.2s;
+}
+
+.tip-btn.active {
+  background: #00c9ff;
+}
+
+.tip-btn:hover {
+  transform: scale(1.05);
+}
+
+button.calculate {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #00c9ff, #92fe9d);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.reset {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  min-height: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💸 Bill Splitter</h1>
+
+  <input type="number" id="bill" placeholder="Enter total bill">
+  <input type="number" id="people" placeholder="Number of people">
+
+  <div class="tips">
+    <button class="tip-btn" data-tip="0">0%</button>
+    <button class="tip-btn" data-tip="5">5%</button>
+    <button class="tip-btn active" data-tip="10">10%</button>
+    <button class="tip-btn" data-tip="15">15%</button>
+    <button class="tip-btn" data-tip="20">20%</button>
+  </div>
+
+  <button class="calculate" onclick="calculate()">Calculate</button>
+  <button class="reset" id="resetBtn" onclick="reset()">Reset</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+let selectedTip = 10;
+
+// Tip selection
+document.querySelectorAll('.tip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedTip = parseFloat(btn.dataset.tip);
+  });
+});
+
+function calculate() {
+  let bill = parseFloat(document.getElementById('bill').value);
+  let people = parseFloat(document.getElementById('people').value);
+  let result = document.getElementById('result');
+  let resetBtn = document.getElementById('resetBtn');
+
+  if (!isNaN(bill) && bill > 0 && !isNaN(people) && people >= 1) {
+    let tipAmount = bill * (selectedTip / 100);
+    let total = bill + tipAmount;
+    let perPerson = total / people;
+
+    result.innerHTML = `Each person pays 💰 ₹${perPerson.toFixed(2)}`;
+    result.style.color = "#00ffcc";
+
+  } else {
+    result.innerHTML = "😏 Mamu kisko bana raha hai bhidu";
+    result.style.color = "#ff6b6b";
+  }
+
+  resetBtn.style.display = "block";
+}
+
+function reset() {
+  document.getElementById('bill').value = "";
+  document.getElementById('people').value = "";
+  document.getElementById('result').innerHTML = "";
+  document.getElementById('resetBtn').style.display = "none";
+}
+
+// Enter key support
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    calculate();
+  }
+});
+</script>
+
+</body>
+</html>

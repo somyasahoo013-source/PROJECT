@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Productivity Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+input, select {
+  flex: 1;
+}
+
+button {
+  background: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  background: var(--card);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.dashboard {
+  margin-top: 30px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 12px;
+  flex: 1;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Daily Productivity</h1>
+  <p id="date"></p>
+</header>
+
+<section class="add-task">
+  <input id="taskInput" placeholder="Add a task..." />
+  <select id="categoryInput">
+    <option>Work</option>
+    <option>Study</option>
+    <option>Health</option>
+    <option>Personal</option>
+  </select>
+  <button onclick="addTask()">Add</button>
+</section>
+
+<section class="task-list">
+  <h2>Today's Tasks</h2>
+  <ul id="taskList"></ul>
+</section>
+
+<section class="dashboard">
+  <h2>Progress</h2>
+
+  <div class="stats">
+    <div class="card">
+      <h3 id="completionRate">0%</h3>
+      <p>Completion</p>
+    </div>
+    <div class="card">
+      <h3 id="streak">0</h3>
+      <p>Streak</p>
+    </div>
+  </div>
+
+  <canvas id="barChart"></canvas>
+</section>
+
+<script>
+const taskList = document.getElementById("taskList");
+const dateEl = document.getElementById("date");
+const completionEl = document.getElementById("completionRate");
+const streakEl = document.getElementById("streak");
+
+dateEl.textContent = new Date().toDateString();
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let streak = Number(localStorage.getItem("streak")) || 0;
+
+function saveData() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  localStorage.setItem("streak", streak);
+}
+
+function addTask() {
+  const title = taskInput.value.trim();
+  const category = categoryInput.value;
+  if (!title) return;
+
+  tasks.push({
+    id: Date.now(),
+    title,
+    category,
+    completed: false,
+  });
+
+  taskInput.value = "";
+  saveData();
+  renderTasks();
+}
+
+function toggleTask(id) {
+  tasks = tasks.map(task =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+  saveData();
+  renderTasks();
+}
+
+function renderTasks() {
+  taskList.innerHTML = "";
+
+  tasks.forEach(task => {
+    const li = document.createElement("li");
+    li.className = "task-item" + (task.completed ? " completed" : "");
+
+    li.innerHTML = `
+      <span>${task.title} <small>(${task.category})</small></span>
+      <input type="checkbox" ${task.completed ? "checked" : ""}
+        onclick="toggleTask(${task.id})" />
+    `;
+
+    taskList.appendChild(li);
+  });
+
+  updateStats();
+  updateChart();
+}
+
+function updateStats() {
+  const completed = tasks.filter(t => t.completed).length;
+  const total = tasks.length;
+  const rate = total ? Math.round((completed / total) * 100) : 0;
+
+  completionEl.textContent = rate + "%";
+
+  streak = rate >= 80 ? streak + 1 : 0;
+  streakEl.textContent = streak;
+
+  saveData();
+}
+
+const ctx = document.getElementById("barChart");
+
+let chart = new Chart(ctx, {
+  type: "bar",
+  data: {
+    labels: ["Completed", "Missed"],
+    datasets: [{
+      data: [0, 0],
+      backgroundColor: ["#22c55e", "#ef4444"]
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } }
+  }
+});
+
+function updateChart() {
+  const completed = tasks.filter(t => t.completed).length;
+  const missed = tasks.length - completed;
+  chart.data.datasets[0].data = [completed, missed];
+  chart.update();
+}
+
+renderTasks();
+</script>
+
+</body>
+</html>
